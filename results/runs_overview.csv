@@ -1,0 +1,11 @@
+run,model,classes,turned training photos,extra outside photos,extra public road photos,seed,dev AP50 as stored,dev AP50 turned 90 cw,clean test AP50 as stored,outside test AP50 (779 upright)
+1,YOLO26s,3,no,0,0,0,0.789,0.547,0.779,0.489
+2,YOLO26s,pothole only,no,0,0,0,,,0.765,
+3,YOLO26s,pothole only,no,1576,0,0,,,0.767,
+4,YOLO26m,3,no,0,0,0,0.789,0.519,0.782,0.492
+5,YOLO26l,3,no,0,0,0,0.808,0.506,0.779,0.478
+6,YOLO26s,3,75%,0,0,0,0.763,0.762,0.761,0.466
+7,YOLO26s,3,no,0,0,1,0.790,0.533,0.782,
+8,YOLO26l,3,75%,771,0,0,0.771,0.769,0.766,0.551
+9,YOLO26s,3,75%,771,0,0,0.758,0.761,0.766,0.531
+10,YOLO26l,3,75%,771,3355,0,0.772,0.765,0.777,0.569

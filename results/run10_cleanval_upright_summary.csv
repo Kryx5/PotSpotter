@@ -1,0 +1,14 @@
+score,value,95% low,95% high
+ap50,0.78,0.768,0.792
+precision,0.763,0.749,0.776
+recall,0.655,0.64,0.668
+f1,0.705,0.693,0.716
+photos_flagged,0.811,0.798,0.823
+photos_found_right,0.725,0.711,0.74
+false_alarm_photos,0.108,0.094,0.122
+"recall at cut, small boxes (122)",0.295,,
+"recall at cut, medium boxes (1616)",0.592,,
+"recall at cut, large boxes (2625)",0.71,,
+photos (with pothole / without),5363 (3624 / 1739),,
+real pothole boxes,4363,,
+confidence cut,0.35,,
