@@ -7,6 +7,9 @@ The 95% ranges come from drawing the photos again with replacement 2000 times.
 Size groups use the real box's area in the original photo: small under 32x32 px, medium up to 96x96, large above.
 
 Usage: python3 score_heldout.py MODEL.pt IMAGES_DIR LABELS_DIR OUT_PREFIX [--list STEMS.txt] [--conf 0.35] [--cls 2]
+       [--model-cls N] [--imgsz 640] [--device cpu]
+--cls is the pothole class in the labels; --model-cls is the model's own pothole class (or several, comma
+separated), for models with other class lists (it defaults to --cls).
 Writes OUT_PREFIX_preds.npz and OUT_PREFIX_summary.csv, never overwrites.
 """
 import sys
@@ -19,6 +22,9 @@ args = sys.argv[1:]
 opt = lambda k, d: args[args.index(k) + 1] if k in args else d
 model_path, img_dir, lab_dir, prefix = args[0], Path(args[1]), Path(args[2]), args[3]
 conf_cut, cls = float(opt("--conf", 0.35)), int(opt("--cls", 2))
+model_cls = [int(c) for c in opt("--model-cls", str(cls)).split(",")]  # one class or several, like 1,2
+imgsz = int(opt("--imgsz", 640))
+device = opt("--device", "cpu")  # "0" for the first GPU
 preds_file, summary_file = Path(prefix + "_preds.npz"), Path(prefix + "_summary.csv")
 if summary_file.exists():
     sys.exit(f"{summary_file} already exists, pick a new name")
@@ -47,9 +53,9 @@ else:
     model = YOLO(model_path)
     data = []
     for i, p in enumerate(photos):
-        r = model.predict(str(p), conf=0.001, classes=[cls], imgsz=640, device="cpu", verbose=False)[0]
+        r = model.predict(str(p), conf=0.001, classes=model_cls, imgsz=imgsz, device=device, verbose=False)[0]
         h, w = r.orig_shape
-        data.append((p.stem, w, h, real_boxes(p, w, h), r.boxes.xyxy.numpy(), r.boxes.conf.numpy()))
+        data.append((p.stem, w, h, real_boxes(p, w, h), r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy()))
         if i % 500 == 0:
             print(i, "of", len(photos), "photos done", flush=True)
     np.savez_compressed(preds_file, data=np.array(data, dtype=object))

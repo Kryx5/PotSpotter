@@ -1,0 +1,43 @@
+test set,source,photos,pothole boxes,model,AP50
+other_uk_rome_web,rome,35,110,PotSpotter,0.418
+other_uk_rome_web,uk,315,511,PotSpotter,0.821
+other_uk_rome_web,web,429,1921,PotSpotter,0.521
+other_uk_rome_web,rome,35,110,Samdutse,0.275
+other_uk_rome_web,uk,315,511,Samdutse,0.819
+other_uk_rome_web,web,429,1921,Samdutse,0.546
+other_uk_rome_web,rome,35,110,Logesshhh,0.195
+other_uk_rome_web,uk,315,511,Logesshhh,0.714
+other_uk_rome_web,web,429,1921,Logesshhh,0.481
+other_uk_rome_web,rome,35,110,SPatel02,0.207
+other_uk_rome_web,uk,315,511,SPatel02,0.761
+other_uk_rome_web,web,429,1921,SPatel02,0.443
+other_uk_rome_web,rome,35,110,lukekratz,0.164
+other_uk_rome_web,uk,315,511,lukekratz,0.907
+other_uk_rome_web,web,429,1921,lukekratz,0.489
+other_uk_rome_web,rome,35,110,vinothvikas (class 4),0.349
+other_uk_rome_web,uk,315,511,vinothvikas (class 4),0.434
+other_uk_rome_web,web,429,1921,vinothvikas (class 4),0.261
+other_uk_rome_web,rome,35,110,dronefreak,0.005
+other_uk_rome_web,uk,315,511,dronefreak,0.029
+other_uk_rome_web,web,429,1921,dronefreak,0.016
+other_public_datasets,lithuania,99,65,PotSpotter,0.742
+other_public_datasets,roadab,44,34,PotSpotter,0.687
+other_public_datasets,svrdd,201,0,PotSpotter,no potholes in this part
+other_public_datasets,lithuania,99,65,Samdutse,0.39
+other_public_datasets,roadab,44,34,Samdutse,0.399
+other_public_datasets,svrdd,201,0,Samdutse,no potholes in this part
+other_public_datasets,lithuania,99,65,Logesshhh,0.002
+other_public_datasets,roadab,44,34,Logesshhh,0.396
+other_public_datasets,svrdd,201,0,Logesshhh,no potholes in this part
+other_public_datasets,lithuania,99,65,SPatel02,0.013
+other_public_datasets,roadab,44,34,SPatel02,0.344
+other_public_datasets,svrdd,201,0,SPatel02,no potholes in this part
+other_public_datasets,lithuania,99,65,lukekratz,0.0
+other_public_datasets,roadab,44,34,lukekratz,0.424
+other_public_datasets,svrdd,201,0,lukekratz,no potholes in this part
+other_public_datasets,lithuania,99,65,vinothvikas (class 4),0.093
+other_public_datasets,roadab,44,34,vinothvikas (class 4),0.442
+other_public_datasets,svrdd,201,0,vinothvikas (class 4),no potholes in this part
+other_public_datasets,lithuania,99,65,dronefreak,0.0
+other_public_datasets,roadab,44,34,dronefreak,0.001
+other_public_datasets,svrdd,201,0,dronefreak,no potholes in this part

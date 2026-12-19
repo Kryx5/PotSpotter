@@ -89,6 +89,43 @@ dev.
 Full numbers: [`results/runs_overview.csv`](results/runs_overview.csv),
 [`results/pothole_by_val_part.csv`](results/pothole_by_val_part.csv).
 
+## Compared with public models
+
+The three most-downloaded pothole models on Hugging Face, the most-starred GitHub pothole project that ships a model,
+and two more, all scored with the same scorer on the same held-out photos, each at the image size it was trained at.
+AP50:
+
+| Model | Popularity (Dec 2026) | Test photos | Turned 90° | UK, Rome, web (779) | Lithuania, RoadAb, SVRDD (344) | India dashcam (150) |
+|---|---|---|---|---|---|---|
+| **PotSpotter** (YOLO26-L) | | **0.781** | **0.780** | 0.582 | **0.705** | 0.188 |
+| [Samdutse](https://huggingface.co/Samdutse/pothole-yolov8) (YOLOv8s) | Hugging Face #1, 474 downloads | 0.249 | 0.344 | **0.594** | 0.325 | **0.487** |
+| [Logesshhh](https://huggingface.co/Logesshhh/road-anomaly-pothole-yolov8m) (YOLOv8m) | Hugging Face #2, 453 | 0.164 | 0.299 | 0.513 | 0.094 | 0.048 |
+| [SPatel02](https://huggingface.co/SPatel02/pothole-detection-yolo11) (YOLO11n) | Hugging Face #3, 360 | 0.180 | 0.238 | 0.496 | 0.075 | 0.069 |
+| [lukekratz](https://github.com/lukekratz/raspberry-pi-5-hailo-8-pothole-detection-system) (YOLOv8s) | GitHub, 146 stars | 0.198 | 0.232 | 0.562 | 0.131 | 0.034 |
+| [vinothvikas](https://huggingface.co/vinothvikas1987/pothole-detection-yolov8) (YOLOv8s) | Hugging Face, 273 | 0.125 | 0.201 | 0.294 | 0.199 | *0.653* |
+| [dronefreak](https://huggingface.co/dronefreak/rdd2022-yolo26s) (YOLO26s) | Hugging Face, 106 | 0.011 | 0.019 | 0.016 | 0.000 | *0.003* |
+
+- **On the photos it was built for, it wins by a wide margin:** 0.78 on the 5,363 test photos (95% range 0.77 to
+  0.79), more than double the best public model, 0.34 (0.33 to 0.36).
+- **Away from those photos, each model does best on photos like its own.** PotSpotter was trained on other photos
+  from the sources in the UK and Lithuania columns, and the public models were not. There it is level with the best of
+  them on UK, Rome and web photos (the ranges overlap) and well ahead on the other three sets. On the India dashcam
+  photos, which neither PotSpotter nor the first four public models trained on, Samdutse is far ahead. PotSpotter is
+  not a pothole detector for every kind of camera.
+- Some public models may have seen some test photos: Samdutse was trained on a Smartathon pothole set (a Saudi
+  contest) whose sources aren't documented, and the web photos and the UK set are spread across many public pothole
+  collections. Any overlap raises their score, not PotSpotter's.
+- The two RDD2022 models (in italics) were trained on the India photos. They come from a copy of RDD2022 where the
+  class named "pothole" holds faded road markings (0.84 and 0.72 on those boxes), so vinothvikas is scored with its
+  class "Other", which finds potholes, and dronefreak has no class left that does. lukekratz names its classes "0"
+  and "object", and its own code calls both a pothole, so both count.
+- Two more were looked at and not run: keremberke's YOLOv8 pothole models (Hugging Face flags the file as unsafe)
+  and FarzadNekouee's (GitHub, 60 stars). Both files rebuild code through `dill` when loaded. Every model that was
+  run passed a scan of its file first.
+- Each dataset draws pothole boxes its own way, so part of every gap is box style. Full numbers, ranges, sources and
+  licences: [`results/public_models_comparison.csv`](results/public_models_comparison.csv), and by photo source:
+  [`results/public_models_by_source.csv`](results/public_models_by_source.csv).
+
 ## Where it struggles
 
 ![Two false alarms and two misses from the test photos](assets/failures.jpg)
